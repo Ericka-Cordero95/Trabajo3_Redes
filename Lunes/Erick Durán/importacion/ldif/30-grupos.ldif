@@ -1,0 +1,42 @@
+version: 1
+
+dn: cn=ventas,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: ventas
+gidNumber: 20000
+memberUid: ana.rojas
+memberUid: luis.mora
+memberUid: sofia.vargas
+memberUid: lab.ventas01
+memberUid: lab.ventas02
+memberUid: lab.ventas03
+
+dn: cn=finanzas,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: finanzas
+gidNumber: 20001
+memberUid: maria.castillo
+memberUid: carlos.solis
+memberUid: lab.finanzas01
+memberUid: lab.finanzas02
+memberUid: lab.finanzas03
+
+dn: cn=ti,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: ti
+gidNumber: 20002
+memberUid: ericka.cordero
+memberUid: erick.duran
+memberUid: diego.araya
+memberUid: elena.quesada
+memberUid: lab.ti01
+memberUid: lab.ti02
+
+dn: cn=externos,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: externos
+gidNumber: 20003
+memberUid: pablo.jimenez
+memberUid: lab.externos01
+memberUid: lab.externos02
+

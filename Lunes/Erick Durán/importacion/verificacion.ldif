@@ -1,0 +1,136 @@
+dn: uid=ericka.cordero,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: ericka.cordero
+cn:: RXJpY2thIENvcmRlcm8gQWfDvGVybw==
+
+dn: uid=erick.duran,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: erick.duran
+cn:: RXJpY2sgRHVyw6FuIFNlcXVlaXJh
+
+dn: uid=ana.rojas,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: ana.rojas
+cn: Ana Rojas
+
+dn: uid=luis.mora,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: luis.mora
+cn: Luis Mora
+
+dn: uid=sofia.vargas,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: sofia.vargas
+cn: Sofia Vargas
+
+dn: uid=maria.castillo,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: maria.castillo
+cn: Maria Castillo
+
+dn: uid=carlos.solis,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: carlos.solis
+cn: Carlos Solis
+
+dn: uid=diego.araya,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: diego.araya
+cn: Diego Araya
+
+dn: uid=elena.quesada,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: elena.quesada
+cn: Elena Quesada
+
+dn: uid=pablo.jimenez,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: pablo.jimenez
+cn: Pablo Jimenez
+
+dn: uid=lab.ventas01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ventas01
+cn: Persona de prueba Ventas 01
+
+dn: uid=lab.ventas02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ventas02
+cn: Persona de prueba Ventas 02
+
+dn: uid=lab.ventas03,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ventas03
+cn: Persona de prueba Ventas 03
+
+dn: uid=lab.finanzas01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.finanzas01
+cn: Persona de prueba Finanzas 01
+
+dn: uid=lab.finanzas02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.finanzas02
+cn: Persona de prueba Finanzas 02
+
+dn: uid=lab.finanzas03,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.finanzas03
+cn: Persona de prueba Finanzas 03
+
+dn: uid=lab.ti01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ti01
+cn: Persona de prueba TI 01
+
+dn: uid=lab.ti02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ti02
+cn: Persona de prueba TI 02
+
+dn: uid=lab.externos01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.externos01
+cn: Persona de prueba Externos 01
+
+dn: uid=lab.externos02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.externos02
+cn: Persona de prueba Externos 02
+
+dn: cn=ventas,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: ventas
+
+dn: cn=finanzas,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: finanzas
+
+dn: cn=ti,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: ti
+
+dn: cn=externos,ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: posixGroup
+cn: externos
+

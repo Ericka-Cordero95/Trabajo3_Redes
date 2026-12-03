@@ -5,6 +5,7 @@
 **Integrantes:** Ericka Cordero Agüero y Erick Durán Sequeira.
 **Tecnología:** OpenLDAP sobre Ubuntu.
 **Dominio:** cordero.arali.test.
+**Actualización:** 3 de diciembre de 2026.
 
 ## Objetivo
 
@@ -18,14 +19,14 @@ Implementar un directorio centralizado para administrar usuarios, grupos y acces
 | app01 | Servidor de aplicaciones y servicios | 192.168.56.20 |
 | pc01 | Cliente del directorio | 192.168.56.30 |
 
-Las tres máquinas fueron creadas desde la VM del Trabajo 2. La configuración interna y las pruebas descritas a continuación corresponden a dir01. Las direcciones de app01 y pc01 son las previstas y todavía requieren comprobación.
+Las tres máquinas fueron creadas desde la VM del Trabajo 2. La configuración comprobada corresponde a dir01. Las direcciones internas de app01 y pc01 todavía requieren configuración y verificación.
 
 ## Avance comprobado
 
 - dir01 ejecuta Ubuntu 24.04.5 LTS.
 - Nombre completo: dir01.cordero.arali.test.
 - Interfaz NAT: 10.0.2.15/24.
-- Interfaz interna: 192.168.56.10/24.
+- Interfaz interna: 192.168.56.10/24, conectada a arali-interna.
 - Hora de Costa Rica sincronizada.
 - Configuración SSH con llaves habilitadas, acceso por contraseña desactivado y acceso de root denegado.
 - Identidad del clon y llaves del servidor renovadas.
@@ -33,32 +34,52 @@ Las tres máquinas fueron creadas desde la VM del Trabajo 2. La configuración i
 - OpenLDAP instalado y servicio slapd activo.
 - Base LDAP: dc=cordero,dc=arali,dc=test.
 - Certificado de dir01 emitido por una CA propia.
-- Configuración de TLS aplicada mediante LDIF sobre cn=config.
-- Autenticación del administrador con StartTLS y validación del certificado correcta.
-- Intento de autenticación sin cifrado rechazado con Confidentiality required (13).
+- Autenticación del administrador mediante StartTLS con validación del certificado.
+- Autenticación sin cifrado rechazada con Confidentiality required (13).
+- ACL configuradas para impedir la lectura anónima de los datos del directorio.
+- CSV validado y archivos LDIF generados mediante un script propio.
+- 20 cuentas cargadas y verificadas mediante una consulta autenticada.
+- Cuatro grupos cargados: ventas, finanzas, ti y externos.
+- Consulta anónima posterior a la carga sin acceso a los usuarios y grupos.
 
-Las pruebas de TLS se ejecutaron desde dir01 el 2 de diciembre de 2026. Todavía falta comprobarlas desde los clientes y realizar la captura de tráfico.
+## Cuentas importadas
+
+El CSV contiene ocho cuentas del Taller 8, los dos integrantes y diez cuentas ficticias de laboratorio.
+
+Las cuentas se importaron sin una contraseña utilizable. La activación se realizará posteriormente mediante TLS. Luis Mora conserva el estado de baja y no debe activarse.
+
+Crear las cuentas no demuestra todavía que puedan iniciar sesión en pc01.
+
+## Archivos principales
+
+- Lunes/Ericka Cordero/ldap/01-tls.ldif: configuración de TLS.
+- Lunes/Ericka Cordero/ldap/02-acl.ldif: reglas de acceso.
+- Lunes/Erick Durán/importacion/usuarios.csv: cuentas que se importaron.
+- Lunes/Erick Durán/importacion/generar_ldif.py: validación y generación de LDIF.
+- Lunes/Erick Durán/importacion/ldif/: archivos utilizados para la carga.
+- Lunes/Erick Durán/importacion/verificacion.ldif: resultado de la consulta autenticada, sin contraseñas.
+- Evidencias/: capturas reales.
+- BITACORA_TRABAJO.md: actividades y resultados.
+- BITACORA_IA.md: asistencia de IA y verificaciones.
 
 ## Pendientes
 
-- Configurar y probar las ACL de lectura anónima.
-- Cargar y verificar las 20 cuentas y los cuatro grupos.
+- Configurar las políticas y activar las cuentas que correspondan.
 - Preparar app01 y pc01.
-- Configurar los clientes y demostrar un inicio de sesión real en pc01.
-- Completar políticas de contraseñas, acceso, sudo y permisos.
+- Configurar los clientes y demostrar un inicio de sesión real en pc01 con creación de su carpeta personal.
+- Comprobar la confianza en la CA y el uso de TLS desde los clientes.
+- Completar las políticas de acceso, sudo y permisos.
 - Implementar y probar proxy, firewall y aplicación web.
-- Completar las pruebas, el informe y la demostración.
+- Realizar las capturas de tráfico y las demás pruebas exigidas.
+- Completar el informe, el diagrama de la implementación y la demostración.
 
-R1 y R3 todavía no están completos. No se registra como realizada ninguna prueba pendiente.
+La carga de usuarios y grupos está comprobada. La autenticación de clientes correspondiente a R3 continúa pendiente.
 
-## Organización
+## Organización y fechas
 
-- Lunes, Martes, Miercoles, Jueves y Viernes: carpetas por integrante.
-- Evidencias: capturas reales de la ejecución.
-- BITACORA_TRABAJO.md: actividades y resultados comprobados.
-- BITACORA_IA.md: asistencia de IA y verificación.
+El trabajo comenzó el lunes 30 de noviembre de 2026 con la revisión y planificación.
 
-Las carpetas por día representan la organización del trabajo; las fechas reales se conservan en las bitácoras y los commits.
+Las carpetas de lunes a viernes organizan los archivos por integrante. Las fechas reales de ejecución están en la bitácora y las fechas de los commits corresponden al momento de guardar los cambios en Git.
 
 ## Seguridad
 

@@ -1,0 +1,22 @@
+version: 1
+
+dn: ou=people,dc=cordero,dc=arali,dc=test
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=cordero,dc=arali,dc=test
+objectClass: organizationalUnit
+ou: groups
+
+dn: ou=services,dc=cordero,dc=arali,dc=test
+objectClass: organizationalUnit
+ou: services
+
+dn: ou=policies,dc=cordero,dc=arali,dc=test
+objectClass: organizationalUnit
+ou: policies
+
+dn: ou=sudoers,dc=cordero,dc=arali,dc=test
+objectClass: organizationalUnit
+ou: sudoers
+

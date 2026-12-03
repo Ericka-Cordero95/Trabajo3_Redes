@@ -1,0 +1,282 @@
+version: 1
+
+dn: uid=ericka.cordero,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: ericka.cordero
+cn:: RXJpY2thIENvcmRlcm8gQWfDvGVybw==
+givenName: Ericka
+sn:: Q29yZGVybyBBZ8O8ZXJv
+uidNumber: 20001
+gidNumber: 20002
+homeDirectory: /home/ericka.cordero
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=erick.duran,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: erick.duran
+cn:: RXJpY2sgRHVyw6FuIFNlcXVlaXJh
+givenName: Erick
+sn:: RHVyw6FuIFNlcXVlaXJh
+uidNumber: 20002
+gidNumber: 20002
+homeDirectory: /home/erick.duran
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=ana.rojas,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: ana.rojas
+cn: Ana Rojas
+givenName: Ana
+sn: Rojas
+uidNumber: 20003
+gidNumber: 20000
+homeDirectory: /home/ana.rojas
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=luis.mora,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: luis.mora
+cn: Luis Mora
+givenName: Luis
+sn: Mora
+uidNumber: 20004
+gidNumber: 20000
+homeDirectory: /home/luis.mora
+loginShell: /usr/sbin/nologin
+description: estado=baja
+userPassword: {CRYPT}!
+
+dn: uid=sofia.vargas,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: sofia.vargas
+cn: Sofia Vargas
+givenName: Sofia
+sn: Vargas
+uidNumber: 20005
+gidNumber: 20000
+homeDirectory: /home/sofia.vargas
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=maria.castillo,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: maria.castillo
+cn: Maria Castillo
+givenName: Maria
+sn: Castillo
+uidNumber: 20006
+gidNumber: 20001
+homeDirectory: /home/maria.castillo
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=carlos.solis,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: carlos.solis
+cn: Carlos Solis
+givenName: Carlos
+sn: Solis
+uidNumber: 20007
+gidNumber: 20001
+homeDirectory: /home/carlos.solis
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=diego.araya,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: diego.araya
+cn: Diego Araya
+givenName: Diego
+sn: Araya
+uidNumber: 20008
+gidNumber: 20002
+homeDirectory: /home/diego.araya
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=elena.quesada,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: elena.quesada
+cn: Elena Quesada
+givenName: Elena
+sn: Quesada
+uidNumber: 20009
+gidNumber: 20002
+homeDirectory: /home/elena.quesada
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=pablo.jimenez,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: pablo.jimenez
+cn: Pablo Jimenez
+givenName: Pablo
+sn: Jimenez
+uidNumber: 20010
+gidNumber: 20003
+homeDirectory: /home/pablo.jimenez
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.ventas01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ventas01
+cn: Persona de prueba Ventas 01
+givenName: Persona de prueba
+sn: Ventas 01
+uidNumber: 20011
+gidNumber: 20000
+homeDirectory: /home/lab.ventas01
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.ventas02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ventas02
+cn: Persona de prueba Ventas 02
+givenName: Persona de prueba
+sn: Ventas 02
+uidNumber: 20012
+gidNumber: 20000
+homeDirectory: /home/lab.ventas02
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.ventas03,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ventas03
+cn: Persona de prueba Ventas 03
+givenName: Persona de prueba
+sn: Ventas 03
+uidNumber: 20013
+gidNumber: 20000
+homeDirectory: /home/lab.ventas03
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.finanzas01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.finanzas01
+cn: Persona de prueba Finanzas 01
+givenName: Persona de prueba
+sn: Finanzas 01
+uidNumber: 20014
+gidNumber: 20001
+homeDirectory: /home/lab.finanzas01
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.finanzas02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.finanzas02
+cn: Persona de prueba Finanzas 02
+givenName: Persona de prueba
+sn: Finanzas 02
+uidNumber: 20015
+gidNumber: 20001
+homeDirectory: /home/lab.finanzas02
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.finanzas03,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.finanzas03
+cn: Persona de prueba Finanzas 03
+givenName: Persona de prueba
+sn: Finanzas 03
+uidNumber: 20016
+gidNumber: 20001
+homeDirectory: /home/lab.finanzas03
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.ti01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ti01
+cn: Persona de prueba TI 01
+givenName: Persona de prueba
+sn: TI 01
+uidNumber: 20017
+gidNumber: 20002
+homeDirectory: /home/lab.ti01
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.ti02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.ti02
+cn: Persona de prueba TI 02
+givenName: Persona de prueba
+sn: TI 02
+uidNumber: 20018
+gidNumber: 20002
+homeDirectory: /home/lab.ti02
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.externos01,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.externos01
+cn: Persona de prueba Externos 01
+givenName: Persona de prueba
+sn: Externos 01
+uidNumber: 20019
+gidNumber: 20003
+homeDirectory: /home/lab.externos01
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+
+dn: uid=lab.externos02,ou=people,dc=cordero,dc=arali,dc=test
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: lab.externos02
+cn: Persona de prueba Externos 02
+givenName: Persona de prueba
+sn: Externos 02
+uidNumber: 20020
+gidNumber: 20003
+homeDirectory: /home/lab.externos02
+loginShell: /bin/bash
+description: estado=alta
+userPassword: {CRYPT}!
+

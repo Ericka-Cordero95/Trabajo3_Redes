@@ -36,9 +36,9 @@
 
 El trabajo comenzó el 30 de noviembre con la revisión, planificación y preparación de la documentación. Las configuraciones y pruebas posteriores se registran con las fechas observadas durante su ejecución.
 
-Las pruebas de OpenLDAP y TLS corresponden a dir01. No demuestran todavía autenticación desde pc01, carga de usuarios, políticas completas ni funcionamiento de los demás servicios.
+Las pruebas de OpenLDAP y TLS corresponden a dir01. La carga de usuarios y grupos ya está verificada. Todavía faltan las pruebas desde pc01, las políticas completas y los demás servicios.
 
-La evidencia de la instantánea anterior a LDAP no se ha confirmado.
+La captura 13 muestra el nombre dir01-antes-ldap en la ventana de VirtualBox. Falta comprobar su fecha de creación en el listado de instantáneas.
 
 ## Participación
 
@@ -48,4 +48,19 @@ Las carpetas por día organizan el trabajo. Las fechas de ejecución se consulta
 
 ## Próximo paso técnico
 
-Configurar las ACL de OpenLDAP antes de cargar las cuentas. Después, preparar y comprobar el acceso desde los clientes.
+Preparar las políticas y la activación de cuentas, configurar los clientes y comprobar el inicio de sesión en pc01.
+
+## Avance comprobado del 3 de diciembre de 2026
+
+| Actividad | Resultado | Evidencia |
+|---|---|---|
+| Primera publicación en GitHub | Commit 7a83ee5 publicado en la rama main. | 17-github-primer-push.png |
+| Revisión de permisos iniciales | Se identificó una regla que permitía lectura anónima. | 18-dir01-acl-iniciales.png |
+| Aplicación de ACL | La consulta anónima no muestra la base; el administrador sí puede consultarla mediante TLS. | 19-dir01-pruebas-acl.png |
+| Preparación de la carga | CSV validado con 20 cuentas y generación de tres LDIF mediante Python. | 20-dir01-csv-y-ldif-preparados.png |
+| Importación | Se ejecutaron las cargas de estructura, usuarios y grupos mediante TLS. | 21-dir01-carga-ldap.png |
+| Verificación del directorio | La consulta autenticada devuelve las 20 cuentas del CSV y los cuatro grupos esperados. La consulta anónima devuelve No such object (32). | 22-dir01-usuarios-grupos-y-acl.png |
+
+La ejecución en dir01 fue realizada por Ericka con asistencia de ChatGPT. Los archivos de importación se organizan en la carpeta asignada a Erick; su ubicación no acredita por sí sola una revisión o ejecución suya.
+
+Las cuentas permanecen sin contraseña utilizable. No se ha demostrado todavía un inicio de sesión desde pc01.

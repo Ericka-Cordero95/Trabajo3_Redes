@@ -1,0 +1,21 @@
+usuario,nombre,apellido,grupo,uid,origen,estado
+ericka.cordero,Ericka,Cordero Agüero,ti,20001,integrante,alta
+erick.duran,Erick,Durán Sequeira,ti,20002,integrante,alta
+ana.rojas,Ana,Rojas,ventas,20003,taller8,alta
+luis.mora,Luis,Mora,ventas,20004,taller8,baja
+sofia.vargas,Sofia,Vargas,ventas,20005,taller8,alta
+maria.castillo,Maria,Castillo,finanzas,20006,taller8,alta
+carlos.solis,Carlos,Solis,finanzas,20007,taller8,alta
+diego.araya,Diego,Araya,ti,20008,taller8,alta
+elena.quesada,Elena,Quesada,ti,20009,taller8,alta
+pablo.jimenez,Pablo,Jimenez,externos,20010,taller8,alta
+lab.ventas01,Persona de prueba,Ventas 01,ventas,20011,laboratorio,alta
+lab.ventas02,Persona de prueba,Ventas 02,ventas,20012,laboratorio,alta
+lab.ventas03,Persona de prueba,Ventas 03,ventas,20013,laboratorio,alta
+lab.finanzas01,Persona de prueba,Finanzas 01,finanzas,20014,laboratorio,alta
+lab.finanzas02,Persona de prueba,Finanzas 02,finanzas,20015,laboratorio,alta
+lab.finanzas03,Persona de prueba,Finanzas 03,finanzas,20016,laboratorio,alta
+lab.ti01,Persona de prueba,TI 01,ti,20017,laboratorio,alta
+lab.ti02,Persona de prueba,TI 02,ti,20018,laboratorio,alta
+lab.externos01,Persona de prueba,Externos 01,externos,20019,laboratorio,alta
+lab.externos02,Persona de prueba,Externos 02,externos,20020,laboratorio,alta

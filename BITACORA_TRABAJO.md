@@ -88,3 +88,27 @@ La ejecución y las capturas fueron realizadas por Ericka con asistencia de Chat
 Se resolvieron dificultades de acceso SSH y de escritura en la consola utilizando PowerShell y una llave autorizada. La configuración final de SSSD se publica solamente como plantilla sin contraseña.
 
 Próximo trabajo: preparar app01 y continuar las políticas y servicios pendientes. El acceso LDAP desde pc01 ya está comprobado; esto no acredita todavía la totalidad de los requisitos.
+
+## Continuación del 6 de diciembre: app01 y políticas LDAP
+
+| Actividad | Resultado |
+|---|---|
+| Preparación de app01 | Instantánea previa, red interna 192.168.56.20/24, nombre y hora configurados. |
+| Acceso administrativo | Conexión SSH con llave y autenticación por contraseña deshabilitada. |
+| Integración LDAP | Inicio de sesión de ericka.cordero y creación de su carpeta personal. |
+| Autorización inicial | Finanzas permitido; Ventas y Externos rechazados en las comprobaciones PAM. |
+| Políticas centrales | Políticas general, TI y servicios creadas; configuración de slapd validada. |
+| Calidad de contraseñas | lab.ti01 rechazó una contraseña corta y otra sin la composición requerida. |
+| Cambio de contraseña | lab.ti01 estableció una contraseña válida mediante TLS. |
+| Bloqueo central | Cinco intentos fallidos generaron Account locked y pwdAccountLockedTime. |
+| Prueba desde app01 | El inicio de sesión de lab.ti01 fue rechazado durante el bloqueo. |
+
+Evidencias correspondientes: 40 a 45.
+
+Las pruebas fueron ejecutadas por Ericka con asistencia de ChatGPT.
+Ericka confirmó los resultados correctos y aportó capturas de configuración
+y bloqueo. Los aportes de Erick se registrarán según su ejecución o revisión real.
+
+Quedan pendientes las pruebas de historial, caducidad y desbloqueo automático,
+la matriz central completa de acceso, sudo, archivos, proxy, aplicación web,
+firewall y los documentos finales.

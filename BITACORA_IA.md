@@ -51,3 +51,26 @@ Las consultas anteriores se conservan en la conversación y se incorporarán al 
 **Documentación:** se preparó una plantilla pública de SSSD con el secreto sustituido por un marcador. La configuración privada no debe publicarse.
 
 **Estado actualizado:** el inicio de sesión de ericka.cordero en pc01 está comprobado. Siguen pendientes app01, las políticas centrales y los demás servicios. Las instrucciones propuestas no se registran como pruebas ejecutadas.
+
+## Continuación del 6 de diciembre: app01 y políticas
+
+**Entradas:** capturas de app01, configuración de ppolicy, intentos fallidos
+en dir01 y rechazo de acceso desde app01.
+
+**Confirmación literal de Ericka:**
+
+> todo a salido bien los rechaZOS Y TODO SI NO TE ENVIO ALGO ES PORQUE SALIO BIEN, SI SALE ALGO MAL TE LO ENVIARE
+
+**Indicación literal sobre evidencias:**
+
+> IGUAL DEBES IRME DICIENDO QUE CAPTURA GUARDAR EN EVIDENCIAS
+
+**Asistencia:** preparación de comandos para integrar app01, configurar
+ppolicy y PPM, verificar contraseñas y bloqueo, y documentar el avance.
+
+**Verificación:** Ericka ejecutó las pruebas. Las capturas muestran las
+políticas, cinco fallos registrados, Account locked y rechazo en app01.
+Ericka confirmó también los rechazos de contraseñas débiles.
+
+**Alcance:** se registran las pruebas realizadas; historial, caducidad,
+desbloqueo automático y requisitos restantes conservan su estado pendiente.

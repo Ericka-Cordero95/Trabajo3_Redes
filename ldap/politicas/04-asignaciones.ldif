@@ -1,0 +1,104 @@
+dn: uid=ericka.cordero,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=ti,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=erick.duran,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=ti,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=ana.rojas,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=luis.mora,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=sofia.vargas,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=maria.castillo,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=carlos.solis,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=diego.araya,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=ti,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=elena.quesada,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=ti,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=pablo.jimenez,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.ventas01,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.ventas02,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.ventas03,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.finanzas01,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.finanzas02,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.finanzas03,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.ti01,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=ti,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.ti02,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=ti,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.externos01,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: uid=lab.externos02,ou=people,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=general,ou=policies,dc=cordero,dc=arali,dc=test
+
+dn: cn=lector-sssd,ou=services,dc=cordero,dc=arali,dc=test
+changetype: modify
+replace: pwdPolicySubentry
+pwdPolicySubentry: cn=servicios,ou=policies,dc=cordero,dc=arali,dc=test

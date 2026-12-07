@@ -1,0 +1,8 @@
+minQuality 3
+checkRDN 1
+checkAttributes uid
+useCracklib 0
+maxConsecutivePerClass 0
+class-upperCase ABCDEFGHIJKLMNOPQRSTUVWXYZ 1 1 0
+class-lowerCase abcdefghijklmnopqrstuvwxyz 1 1 0
+class-digit 0123456789 1 1 0

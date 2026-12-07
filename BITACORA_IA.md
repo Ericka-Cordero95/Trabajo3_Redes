@@ -24,7 +24,7 @@ Las sugerencias se verificaron mediante los resultados mostrados en las terminal
 - ldapwhoami con StartTLS y validación del certificado devuelve el DN del administrador.
 - ldapwhoami sin TLS devuelve Confidentiality required (13).
 
-## Límites
+## Límites registrados al 3 de diciembre
 
 La carga de usuarios y grupos está verificada. Faltan las pruebas de inicio de sesión desde clientes, las políticas y los demás servicios. La asistencia no sustituye la revisión ni la explicación del trabajo por parte de los integrantes.
 
@@ -39,3 +39,15 @@ Las consultas anteriores se conservan en la conversación y se incorporarán al 
 **Verificación realizada por Ericka:** 20 usuarios encontrados en LDAP, coincidencia con las cuentas del CSV y cuatro grupos: externos, finanzas, ti y ventas. La consulta anónima posterior no muestra los datos y devuelve No such object (32).
 
 **Alcance:** se comprobó la carga del directorio. La activación de contraseñas y el inicio de sesión desde pc01 siguen pendientes.
+
+## Continuación del 6 de diciembre de 2026
+
+**Entradas utilizadas:** capturas de las terminales de dir01 y pc01, incluyendo la instalación de la CA, consultas LDAP, validación de SSSD e inicio de sesión por consola.
+
+**Asistencia recibida:** instrucciones para transferir la configuración privada por SSH, instalar SSSD con permisos restringidos, habilitar la creación automática de carpetas y verificar el acceso.
+
+**Verificación realizada por Ericka:** configuración sin problemas, SSSD activo, usuario LDAP reconocido, ausencia en la fuente local y acceso por consola con creación de /home/ericka.cordero.
+
+**Documentación:** se preparó una plantilla pública de SSSD con el secreto sustituido por un marcador. La configuración privada no debe publicarse.
+
+**Estado actualizado:** el inicio de sesión de ericka.cordero en pc01 está comprobado. Siguen pendientes app01, las políticas centrales y los demás servicios. Las instrucciones propuestas no se registran como pruebas ejecutadas.

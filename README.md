@@ -1,86 +1,100 @@
 # Trabajo 3 — Directorio centralizado para Aralí Logística
 
-**Curso:** ISW-612.
-**Universidad:** Universidad Técnica Nacional.
-**Integrantes:** Ericka Cordero Agüero y Erick Durán Sequeira.
-**Tecnología:** OpenLDAP sobre Ubuntu.
-**Dominio:** cordero.arali.test.
-**Actualización:** 3 de diciembre de 2026.
+**Curso:** ISW-612.  
+**Universidad:** Universidad Técnica Nacional.  
+**Integrantes:** Ericka Cordero Agüero y Erick Durán Sequeira.  
+**Tecnología:** OpenLDAP sobre Ubuntu.  
+**Dominio:** cordero.arali.test.  
+**Actualización:** 6 de diciembre de 2026, hora de Costa Rica.
 
 ## Objetivo
 
-Implementar un directorio centralizado para administrar usuarios, grupos y acceso a los servicios del laboratorio.
+Administrar usuarios, grupos y acceso a los servicios del laboratorio mediante un directorio centralizado.
 
 ## Equipos
 
-| Máquina | Función prevista | IP interna |
-|---|---|---|
-| dir01 | Servidor OpenLDAP | 192.168.56.10 |
-| app01 | Servidor de aplicaciones y servicios | 192.168.56.20 |
-| pc01 | Cliente del directorio | 192.168.56.30 |
+| Máquina | Función | IP interna | Estado comprobado |
+|---|---|---|---|
+| dir01 | Servidor OpenLDAP | 192.168.56.10 | Directorio, TLS, ACL y cuentas funcionando |
+| app01 | Aplicaciones y servicios | 192.168.56.20 prevista | Preparación e integración pendientes |
+| pc01 | Cliente del directorio | 192.168.56.30 | SSSD e inicio de sesión LDAP comprobados |
 
-Las tres máquinas fueron creadas desde la VM del Trabajo 2. La configuración comprobada corresponde a dir01. Las direcciones internas de app01 y pc01 todavía requieren configuración y verificación.
+Las máquinas se crearon desde la VM del Trabajo 2. La red interna se llama arali-interna.
 
-## Avance comprobado
+pc01 conserva temporalmente su adaptador NAT para la preparación. Su configuración final debe retirar la salida directa y utilizar el proxy requerido.
 
-- dir01 ejecuta Ubuntu 24.04.5 LTS.
-- Nombre completo: dir01.cordero.arali.test.
-- Interfaz NAT: 10.0.2.15/24.
-- Interfaz interna: 192.168.56.10/24, conectada a arali-interna.
-- Hora de Costa Rica sincronizada.
-- Configuración SSH con llaves habilitadas, acceso por contraseña desactivado y acceso de root denegado.
-- Identidad del clon y llaves del servidor renovadas.
+## Avance comprobado en dir01
+
+- Nombre dir01.cordero.arali.test, red interna y hora de Costa Rica configurados.
+- Acceso SSH mediante llave, sin acceso por contraseña ni acceso SSH de root.
+- Identidad y llaves del servidor renovadas.
 - Servicios heredados ollama, iachat y nginx detenidos.
-- OpenLDAP instalado y servicio slapd activo.
-- Base LDAP: dc=cordero,dc=arali,dc=test.
-- Certificado de dir01 emitido por una CA propia.
-- Autenticación del administrador mediante StartTLS con validación del certificado.
-- Autenticación sin cifrado rechazada con Confidentiality required (13).
-- ACL configuradas para impedir la lectura anónima de los datos del directorio.
-- CSV validado y archivos LDIF generados mediante un script propio.
-- 20 cuentas cargadas y verificadas mediante una consulta autenticada.
-- Cuatro grupos cargados: ventas, finanzas, ti y externos.
-- Consulta anónima posterior a la carga sin acceso a los usuarios y grupos.
+- OpenLDAP activo con base dc=cordero,dc=arali,dc=test.
+- CA propia y certificado del servidor instalados.
+- Autenticación mediante StartTLS con validación del certificado.
+- Autenticación sin cifrado rechazada con error 13.
+- ACL que impiden la lectura anónima de los datos.
+- CSV y script propio utilizados para cargar y comprobar 20 cuentas.
+- Cuatro grupos: ventas, finanzas, ti y externos.
+- Cuenta lector-sssd creada y consulta autenticada comprobada.
 
-## Cuentas importadas
+## Avance comprobado en pc01
 
-El CSV contiene ocho cuentas del Taller 8, los dos integrantes y diez cuentas ficticias de laboratorio.
+- Nombre pc01.cordero.arali.test y dirección interna 192.168.56.30/24.
+- Acceso administrativo por SSH con llave.
+- Hora de Costa Rica sincronizada.
+- CA del laboratorio instalada y conexión StartTLS comprobada.
+- Paquetes de SSSD, NSS, PAM y herramientas LDAP instalados.
+- Configuración de SSSD validada sin problemas y servicio activo.
+- getent e id reconocen a ericka.cordero: UID 20001 y grupo ti, GID 20002.
+- La consulta exclusiva a los usuarios locales no encuentra esa cuenta.
+- Inicio de sesión real en la consola de VirtualBox con la contraseña LDAP.
+- Creación automática de /home/ericka.cordero.
 
-Las cuentas se importaron sin una contraseña utilizable. La activación se realizará posteriormente mediante TLS. Luis Mora conserva el estado de baja y no debe activarse.
+Estas pruebas corresponden a ericka.cordero en pc01. La integración de app01 y las pruebas de los demás perfiles siguen pendientes.
 
-Crear las cuentas no demuestra todavía que puedan iniciar sesión en pc01.
+## Cuentas
+
+Se importaron ocho cuentas del Taller 8, los dos integrantes y diez cuentas de laboratorio.
+
+Se estableció y comprobó la contraseña de ericka.cordero mediante TLS. No se ha comprobado la activación de las otras 19 cuentas. Luis Mora conserva el estado de baja.
+
+Las políticas centrales de contraseñas y bloqueo todavía están pendientes.
 
 ## Archivos principales
 
-- Lunes/Ericka Cordero/ldap/01-tls.ldif: configuración de TLS.
-- Lunes/Ericka Cordero/ldap/02-acl.ldif: reglas de acceso.
-- Lunes/Erick Durán/importacion/usuarios.csv: cuentas que se importaron.
-- Lunes/Erick Durán/importacion/generar_ldif.py: validación y generación de LDIF.
-- Lunes/Erick Durán/importacion/ldif/: archivos utilizados para la carga.
-- Lunes/Erick Durán/importacion/verificacion.ldif: resultado de la consulta autenticada, sin contraseñas.
-- Evidencias/: capturas reales.
-- BITACORA_TRABAJO.md: actividades y resultados.
-- BITACORA_IA.md: asistencia de IA y verificaciones.
+- Lunes/Ericka Cordero/ldap/: configuración de TLS y ACL.
+- Lunes/Erick Durán/importacion/: CSV, script, LDIF y verificación de la carga.
+- clientes/pc01/sssd.conf.example: plantilla de SSSD sin contraseña.
+- Evidencias/: capturas reales de configuración y pruebas.
+- BITACORA_TRABAJO.md: actividades, resultados y participación.
+- BITACORA_IA.md: asistencia recibida y verificaciones.
 
-## Pendientes
+## Evidencias del cliente
 
-- Configurar las políticas y activar las cuentas que correspondan.
-- Preparar app01 y pc01.
-- Configurar los clientes y demostrar un inicio de sesión real en pc01 con creación de su carpeta personal.
-- Comprobar la confianza en la CA y el uso de TLS desde los clientes.
-- Completar las políticas de acceso, sudo y permisos.
-- Implementar y probar proxy, firewall y aplicación web.
-- Realizar las capturas de tráfico y las demás pruebas exigidas.
-- Completar el informe, el diagrama de la implementación y la demostración.
+- 31-pc01-sssd-consulta-ldap.png: SSSD activo, consulta del usuario y ausencia en la fuente local.
+- 32-pc01-login-ldap-home.png: inicio de sesión por consola y creación de la carpeta personal.
 
-La carga de usuarios y grupos está comprobada. La autenticación de clientes correspondiente a R3 continúa pendiente.
+## Pendientes de la entrega final
+
+- Preparar app01 e integrarlo al directorio.
+- Aplicar y probar las políticas de contraseñas, bloqueo y baja de cuentas.
+- Completar las restricciones por equipo, sudo y permisos de archivos.
+- Implementar y probar el proxy y la aplicación web.
+- Completar el firewall y retirar el NAT temporal de pc01.
+- Ejecutar la matriz completa de pruebas y las capturas de tráfico.
+- Completar el informe, la investigación, el diagrama y la demostración.
 
 ## Organización y fechas
 
 El trabajo comenzó el lunes 30 de noviembre de 2026 con la revisión y planificación.
 
-Las carpetas de lunes a viernes organizan los archivos por integrante. Las fechas reales de ejecución están en la bitácora y las fechas de los commits corresponden al momento de guardar los cambios en Git.
+Las carpetas por día e integrante representan la organización del trabajo. La bitácora registra las fechas de ejecución y los commits conservan sus fechas reales.
+
+La ubicación de un archivo en la carpeta de un integrante no acredita por sí sola su ejecución.
 
 ## Seguridad
 
-El repositorio contiene documentación, configuraciones públicas y evidencias. Las contraseñas, llaves privadas, respaldos sensibles y discos de las VM permanecen fuera de GitHub.
+No se publican contraseñas, llaves privadas, respaldos sensibles ni discos de las VM.
+
+La configuración real de SSSD contiene un secreto y permanece fuera del repositorio. La plantilla publicada requiere completar ese secreto dentro de la VM.

@@ -4,7 +4,7 @@
 
 **Inicio del trabajo:** lunes 30 de noviembre de 2026.
 
-**Actualización:** 3 de diciembre de 2026.
+**Actualización:** 6 de diciembre de 2026.
 
 ## Actividades realizadas
 
@@ -32,7 +32,7 @@
 - Algunos comandos se pegaron juntos: se continuó con comandos individuales o bloques completos.
 - Una conexión SSH fue rechazada después de apagar la VM: se indicó iniciar dir01 antes de conectar.
 
-## Alcance de las evidencias
+## Alcance de las evidencias al 3 de diciembre
 
 El trabajo comenzó el 30 de noviembre con la revisión, planificación y preparación de la documentación. Las configuraciones y pruebas posteriores se registran con las fechas observadas durante su ejecución.
 
@@ -46,7 +46,7 @@ La operación de las VM mostrada hasta este punto fue realizada por Ericka con a
 
 Las carpetas por día organizan el trabajo. Las fechas de ejecución se consultan en esta bitácora y las fechas de los commits corresponden al momento en que se guardan los cambios en Git.
 
-## Próximo paso técnico
+## Paso previsto al 3 de diciembre
 
 Preparar las políticas y la activación de cuentas, configurar los clientes y comprobar el inicio de sesión en pc01.
 
@@ -64,3 +64,27 @@ Preparar las políticas y la activación de cuentas, configurar los clientes y c
 La ejecución en dir01 fue realizada por Ericka con asistencia de ChatGPT. Los archivos de importación se organizan en la carpeta asignada a Erick; su ubicación no acredita por sí sola una revisión o ejecución suya.
 
 Las cuentas permanecen sin contraseña utilizable. No se ha demostrado todavía un inicio de sesión desde pc01.
+
+## Avance comprobado del 6 de diciembre de 2026
+
+Este apartado actualiza el estado del trabajo. Los apartados anteriores conservan los resultados conocidos en sus respectivas fechas.
+
+| Actividad | Resultado |
+|---|---|
+| Preparación de pc01 | Nombre pc01.cordero.arali.test, IP interna 192.168.56.30/24 y hora de Costa Rica configurados. |
+| Acceso administrativo | Conexión desde PowerShell mediante SSH con llave. |
+| Confianza TLS | CA instalada en pc01 y conexión StartTLS con validación del certificado comprobada. |
+| Cuenta de consulta | lector-sssd consulta los datos del usuario mediante TLS. |
+| Activación del usuario | Contraseña de ericka.cordero establecida y autenticación LDAP verificada. |
+| Integración del cliente | SSSD validado sin problemas y servicio activo. |
+| Consulta de identidad | UID 20001, grupo ti con GID 20002 y cuenta ausente de la fuente local de usuarios. |
+| Inicio de sesión | Acceso real de ericka.cordero por la consola de pc01. |
+| Carpeta personal | Creación automática de /home/ericka.cordero. |
+
+Evidencias principales: 31-pc01-sssd-consulta-ldap.png y 32-pc01-login-ldap-home.png.
+
+La ejecución y las capturas fueron realizadas por Ericka con asistencia de ChatGPT. No se atribuye una ejecución adicional a Erick.
+
+Se resolvieron dificultades de acceso SSH y de escritura en la consola utilizando PowerShell y una llave autorizada. La configuración final de SSSD se publica solamente como plantilla sin contraseña.
+
+Próximo trabajo: preparar app01 y continuar las políticas y servicios pendientes. El acceso LDAP desde pc01 ya está comprobado; esto no acredita todavía la totalidad de los requisitos.

@@ -1,148 +1,34 @@
-# Trabajo 3 — Directorio centralizado para Aralí Logística
+# Trabajo 3 · Directorio centralizado para Aralí Logística
 
-**Curso:** ISW-612.  
-**Universidad:** Universidad Técnica Nacional.  
-**Integrantes:** Ericka Cordero Agüero y Erick Durán Sequeira.  
-**Tecnología:** OpenLDAP sobre Ubuntu.  
-**Dominio:** cordero.arali.test.  
-**Actualización:** 6 de diciembre de 2026, hora de Costa Rica.
+Universidad Técnica Nacional · ISW-612 · Profesor Marcos Castro. Ruta A, OpenLDAP con Ubuntu 24.04.5 LTS. Dominio `cordero.arali.test`.
 
-## Objetivo
+**Realizado por Ericka Cordero Agüero y Erick Durán Sequeira.**
 
-Administrar usuarios, grupos y acceso a los servicios del laboratorio mediante un directorio centralizado.
+Ericka tiene a cargo las consultas y la revisión de OpenLDAP, TLS, SSSD, las políticas de contraseñas y los accesos. Erick tiene a cargo SFTP, Squid, el firewall y el panel web. Ambos tienen a cargo la revisión final de las evidencias y la demostración. El [reparto por tema](docs/reparto.md) complementa el registro de consultas de la bitácora de IA.
 
-## Equipos
-
-| Máquina | Función | IP interna | Estado comprobado |
+| Equipo | IP interna | Servicios de este trabajo | SSH de recuperación desde Windows |
 |---|---|---|---|
-| dir01 | Servidor OpenLDAP | 192.168.56.10 | Directorio, TLS, ACL y cuentas funcionando |
-| app01 | Aplicaciones y servicios | 192.168.56.20 | SSSD e inicio de sesión LDAP comprobados |
-| pc01 | Cliente del directorio | 192.168.56.30 | SSSD e inicio de sesión LDAP comprobados |
+| dir01 | `192.168.56.10` | OpenLDAP StartTLS y SSSD | `127.0.0.1:2223` |
+| app01 | `192.168.56.20` | SSSD, SSH, SFTP 2222, HTTPS 443, Squid TLS 3128 | `127.0.0.1:2224` |
+| pc01 | `192.168.56.30` | SSSD y SSH; navegación por proxy | `127.0.0.1:2225` |
 
-Las máquinas se crearon desde la VM del Trabajo 2. La red interna se llama arali-interna.
+Las VMs usan NAT en `enp0s3` y la red interna `arali-interna` en `enp0s8`. Los nombres se resuelven desde `/etc/hosts`. El reloj usa la zona `America/Costa_Rica`. Se conservaron las cuatro instantáneas existentes. El nombre de estas instantáneas puede ser anterior a los cambios activos del disco.
 
-pc01 conserva temporalmente su adaptador NAT para la preparación. Su configuración final debe retirar la salida directa y utilizar el proxy requerido.
+## Reproducción de la ampliación
 
-## Avance comprobado en dir01
+1. Conservar los discos existentes y la cuenta local de recuperación. Respaldar `/etc` del laboratorio y exportar la configuración y los datos LDAP a un directorio exclusivo de `root`. En una instalación nueva, preparar la IP, FQDN, resolución y hora de la tabla, e instalar `slapd ldap-utils`. Aplicar el LDIF de CA/TLS y ACL inicial de `Lunes/Ericka Cordero/ldap`. La CA propia debe emitir un certificado para `dir01.cordero.arali.test`.
+2. En dir01, usar el CSV y `generar_ldif.py` de `Lunes/Erick Durán/importacion/`. Cargar estructura, usuarios y grupos en ese orden. Crear `lector-sssd` y sus credenciales exclusivamente dentro de la VM. Cargar módulo, políticas, asignaciones y overlay desde `ldap/politicas/`. Para cambios administrativos locales se usa `ldapi:///`, SASL EXTERNAL y un respaldo previo.
+3. En una ampliación de este estado, consultar `configuracion/prepare.sh`, `deploy-dir.py` y `ldap-host-groups.py`. Los scripts usan el esquema sudo del proyecto oficial y las rutas privadas que se describen en los scripts. Generan secretos aleatorios, aplican TLS obligatorio, dan de baja a Luis Mora, crean los roles de sudo y asignan los grupos de concesión. Ejecutar el script de grupos después del de directorio. La ACL panel se limita a la OU `people` y los grupos permitidos para escrituras. `userPassword` y `pwdHistory` no se devuelven a las cuentas de servicio. Mantener los archivos privados con modo `0600` dentro de las VM.
+4. Instalar SSSD y las dependencias descritas en `configuracion/prepare.sh`. Usar `configuracion/deploy-client.sh` en cada VM desde la red privada y con las rutas de instalación indicadas en el script. Copiar `panel/` y `proxy/` en `~/trabajo3/arali-code/` de app01. El panel y Squid comparten un certificado de servidor válido para app01 y usan cuentas de servicio LDAP distintas. Consultar `panel/README.md` y `proxy/README.md` para la instalación manual. SFTP usa un proceso SSH aparte en 2222 y queda confinado a `/srv/arali`.
+5. Aplicar `firewall/<equipo>.nft` con `firewall/apply.sh`. Verificar el nombre de las interfaces y las IP del resolvedor asignado por NAT antes de aplicar. Confirmar desde una sesión SSH nueva antes de que venza la reversión automática. Las redes `192.168.56.0/24` y NAT de VirtualBox tienen reglas separadas. El puerto 636 no tiene servicio escuchando; se usa StartTLS sobre 389.
+6. Ejecutar las pruebas desde pc01. `configuracion/acceptance.py` usa huellas SSH verificadas de las propias VM y credenciales de prueba provistas por un administrador dentro de `/root/arali-private`. Usar un usuario de prueba con home inexistente para la prueba 03. Evitar repetir en pocos minutos los rechazos SSH desde la misma IP: Fail2ban puede impedir la conexión antes de probar LDAP. `configuracion/local-checks.sh` aísla PAM y sudo del bloqueo por IP. Revisar los archivos de `Evidencias/` y `capturas/` antes de incorporarlos a una entrega.
 
-- Nombre dir01.cordero.arali.test, red interna y hora de Costa Rica configurados.
-- Acceso SSH mediante llave, sin acceso por contraseña ni acceso SSH de root.
-- Identidad y llaves del servidor renovadas.
-- Servicios heredados ollama, iachat y nginx detenidos.
-- OpenLDAP activo con base dc=cordero,dc=arali,dc=test.
-- CA propia y certificado del servidor instalados.
-- Autenticación mediante StartTLS con validación del certificado.
-- Autenticación sin cifrado rechazada con error 13.
-- ACL que impiden la lectura anónima de los datos.
-- CSV y script propio utilizados para cargar y comprobar 20 cuentas.
-- Cuatro grupos: ventas, finanzas, ti y externos.
-- Cuenta lector-sssd creada y consulta autenticada comprobada.
+## Controles y archivos
 
-## Avance comprobado en pc01
+- `host` y los grupos `arali-login-*` indican las concesiones por equipo en OpenLDAP. `ti` entra a las tres VM, `finanzas` a app01 y pc01, `ventas` y `externos` a pc01. SFTP tiene autorización independiente de la terminal interactiva.
+- Diego Araya tiene privilegios completos. Elena Quesada y Erick Durán reciben únicamente los comandos de soporte definidos en LDAP en app01 y pc01. La cuenta `ericka` de recuperación es local.
+- Las carpetas `ventas`, `finanzas` y `ti` usan setgid; `publico` tiene setgid más sticky. Se conservaron las ACL de lectura de María Castillo en Ventas y de Pablo Jiménez en Finanzas. La matriz comprobada desde pc01 figura en `Evidencias/sftp.txt`.
+- En `docs/` están la investigación y el diagrama. `informe/` contiene el informe PDF. `Evidencias/` conserva capturas y registros nuevos junto al avance histórico y `capturas/` reúne los PCAP sin claves de descifrado.
+- `BITACORA_TRABAJO.md` y `BITACORA_IA.md` documentan el trabajo y sus verificaciones.
 
-- Nombre pc01.cordero.arali.test y dirección interna 192.168.56.30/24.
-- Acceso administrativo por SSH con llave.
-- Hora de Costa Rica sincronizada.
-- CA del laboratorio instalada y conexión StartTLS comprobada.
-- Paquetes de SSSD, NSS, PAM y herramientas LDAP instalados.
-- Configuración de SSSD validada sin problemas y servicio activo.
-- getent e id reconocen a ericka.cordero: UID 20001 y grupo ti, GID 20002.
-- La consulta exclusiva a los usuarios locales no encuentra esa cuenta.
-- Inicio de sesión real en la consola de VirtualBox con la contraseña LDAP.
-- Creación automática de /home/ericka.cordero.
-
-Se comprobó el inicio de sesión de ericka.cordero y la creación de su carpeta personal en pc01 y app01. La matriz completa de acceso sigue pendiente.
-
-## Cuentas
-
-Se importaron ocho cuentas del Taller 8, los dos integrantes y diez cuentas de laboratorio.
-
-Se activaron ericka.cordero y lab.ti01. La segunda cuenta se utilizó para comprobar las políticas de contraseñas y bloqueo. Las otras 18 cuentas no tienen activación comprobada. Luis Mora conserva el estado de baja; falta completar y verificar su bloqueo central.
-
-Las políticas centrales están configuradas. Se comprobaron rechazos de contraseñas débiles y bloqueo por cinco intentos fallidos con lab.ti01.
-
-## Archivos principales
-
-- Lunes/Ericka Cordero/ldap/: configuración de TLS y ACL.
-- Lunes/Erick Durán/importacion/: CSV, script, LDIF y verificación de la carga.
-- clientes/pc01/sssd.conf.example: plantilla de SSSD sin contraseña.
-- Evidencias/: capturas reales de configuración y pruebas.
-- BITACORA_TRABAJO.md: actividades, resultados y participación.
-- BITACORA_IA.md: asistencia recibida y verificaciones.
-
-## Evidencias del cliente
-
-- 31-pc01-sssd-consulta-ldap.png: SSSD activo, consulta del usuario y ausencia en la fuente local.
-- 32-pc01-login-ldap-home.png: inicio de sesión por consola y creación de la carpeta personal.
-
-## Pendientes de la entrega final
-
-- Completar las pruebas de historial, caducidad, desbloqueo automático y baja de cuentas.
-- Completar las restricciones por equipo, sudo y permisos de archivos.
-- Implementar y probar el proxy y la aplicación web.
-- Completar el firewall y retirar el NAT temporal de pc01.
-- Ejecutar la matriz completa de pruebas y las capturas de tráfico.
-- Completar el informe, la investigación, el diagrama y la demostración.
-
-## Organización y fechas
-
-El trabajo comenzó el lunes 30 de noviembre de 2026 con la revisión y planificación.
-
-Las carpetas por día e integrante representan la organización del trabajo. La bitácora registra las fechas de ejecución y los commits conservan sus fechas reales.
-
-La ubicación de un archivo en la carpeta de un integrante no acredita por sí sola su ejecución.
-
-## Seguridad
-
-No se publican contraseñas, llaves privadas, respaldos sensibles ni discos de las VM.
-
-La configuración real de SSSD contiene un secreto y permanece fuera del repositorio. La plantilla publicada requiere completar ese secreto dentro de la VM.
-
-## Avance de app01 y políticas de contraseñas
-
-Verificación realizada el 6 de diciembre de 2026, hora de Costa Rica.
-
-### app01
-
-- Nombre app01.cordero.arali.test y dirección interna 192.168.56.20/24.
-- Comunicación con dir01 y hora sincronizada.
-- Acceso administrativo SSH mediante llave.
-- Integración LDAP mediante SSSD y confianza en la CA del laboratorio.
-- Inicio de sesión de ericka.cordero y creación de /home/ericka.cordero.
-- Comprobaciones PAM de autorización: Finanzas permitido; Ventas y Externos rechazados.
-- Rechazo de acceso de lab.ti01 durante su bloqueo en LDAP.
-
-La configuración actual permite los grupos ti y finanzas mediante SSSD.
-Falta completar la administración central de la matriz de acceso.
-
-### Políticas LDAP
-
-| Regla | General | TI |
-|---|---|---|
-| Longitud mínima | 12 | 16 |
-| Vigencia máxima | 90 días | 60 días |
-| Edad mínima | 1 día | 1 día |
-| Historial configurado | 5 | 5 |
-| Intentos fallidos para bloqueo | 5 | 5 |
-| Ventana de fallos | 15 minutos | 15 minutos |
-| Duración del bloqueo | 15 minutos | 15 minutos |
-
-Se configuró PPM para exigir mayúsculas, minúsculas y números, y rechazar
-contraseñas que contengan el identificador del usuario.
-
-Con lab.ti01 se comprobaron el rechazo por longitud, el rechazo por
-composición, el cambio a una contraseña válida y el bloqueo por cinco
-intentos fallidos. LDAP registró pwdAccountLockedTime y app01 rechazó
-el acceso durante el bloqueo.
-
-La configuración del historial y de la caducidad no sustituye sus
-pruebas de comportamiento, que siguen pendientes.
-
-### Archivos de este avance
-
-- clientes/app01/sssd.conf.example: plantilla pública sin contraseña.
-- ldap/politicas/: generador, configuración de calidad y cinco LDIF.
-- Evidencias/: capturas 40 a 45 correspondientes a este avance.
-
-Los LDIF de políticas corresponden a pasos de instalación y no deben
-reaplicarse indiscriminadamente sobre una configuración ya existente.
+El estado exacto de cada prueba y cualquier limitación figuran en `Evidencias/RESULTADOS.md`. Los cambios se aplican a sesiones nuevas. Un túnel o una sesión activa puede requerir cierre explícito al revocar acceso.

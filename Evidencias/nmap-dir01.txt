@@ -1,0 +1,32 @@
+EQUIPO=dir01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:02:09-06:00
+lo               UNKNOWN        127.0.0.1/8
+enp0s3           UP             10.0.2.15/24 metric 100
+enp0s8           UP             192.168.56.10/24
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100
+192.168.50.1 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0            127.0.0.54:53        0.0.0.0:*
+udp   UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*
+udp   UNCONN 0      0      10.0.2.15%enp0s3:68        0.0.0.0:*
+tcp   LISTEN 0      4096         127.0.0.54:53        0.0.0.0:*
+tcp   LISTEN 0      2048            0.0.0.0:389       0.0.0.0:*
+tcp   LISTEN 0      4096      127.0.0.53%lo:53        0.0.0.0:*
+tcp   LISTEN 0      4096            0.0.0.0:22        0.0.0.0:*
+tcp   LISTEN 0      2048               [::]:389          [::]:*
+tcp   LISTEN 0      4096               [::]:22           [::]:*
+enabled
+active
+active
+Nmap local (todos los puertos TCP de la IP interna)
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-07 14:02 CST
+Nmap scan report for 192.168.56.10
+Host is up (0.00023s latency).
+Not shown: 65533 closed tcp ports (conn-refused)
+PORT    STATE SERVICE
+22/tcp  open  ssh
+389/tcp open  ldap
+
+Nmap done: 1 IP address (1 host up) scanned in 7.09 seconds

@@ -1,0 +1,4 @@
+EQUIPO=pc01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:20:37-06:00
+disableforwarding yes
+allowgroups ericka
+allowgroups arali-login-pc01

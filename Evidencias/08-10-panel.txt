@@ -1,0 +1,27 @@
+EQUIPO=pc01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:12:24-06:00
+  Panel login TI HTTP 302
+  Alta lab.evid0f1285: HTTP 302; listado central=True
+  Cambio inicial débil en panel HTTP=400
+  Acceso al panel del alta=302; cambio inicial=302; pc01=0; pc01.cordero.arali.test
+uid=20022(lab.evid0f1285) gid=20000(ventas) groups=20000(ventas),20102(arali-login-pc01)
+2026-12-07T14:12:28-06:00
+PRUEBA 08 APROBADA
+  OK Alta realizada en el panel
+  OK Login central nuevo en pc01
+  Grupo actualizado HTTP=302; carpeta ventas/finanzas ('rw', 'deny') -> ('deny', 'rw'); SSH 77->0; navegación CONNECT/HTTP ['200', '200']->['200', '200']
+PRUEBA 09 APROBADA
+  OK Carpetas cambian de Ventas a Finanzas
+  OK Login app01 cambia de denegado a permitido
+  OK Proxy usa grupo Finanzas tras el cambio
+  Baja HTTP=302; SSH=[77, 77, 77]; panel=401; proxy=['407', '000']; archivo=True
+PRUEBA 10 APROBADA
+  OK Baja por panel
+  OK Tres accesos SSH denegados
+  OK Panel denegado
+  OK Proxy denegado
+  OK Archivo de usuario conservado
+  app01 Ventas=77, Finanzas=78
+NoValidConnectionsError
+PRUEBA 04 NO APROBADA
+  OK Ventas denegada en app01
+  FALLO Finanzas entra a app01

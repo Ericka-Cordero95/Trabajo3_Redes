@@ -1,0 +1,13 @@
+%% Realizado por Ericka Cordero Agüero y Erick Durán Sequeira.
+flowchart LR
+  subgraph lab[VirtualBox · arali-interna · 192.168.56.0/24]
+    direction LR
+    pc["pc01 · .30<br/>Ubuntu · SSSD/PAM/NSS<br/>Egreso web directo bloqueado"]
+    app["app01 · .20<br/>Squid TLS · Panel HTTPS<br/>OpenSSH SFTP · /srv/arali"]
+    dir["dir01 · .10<br/>OpenLDAP · CA Aralí<br/>ppolicy · grupos · roles sudo"]
+    pc -->|389 StartTLS| dir
+    pc -->|3128 TLS · 443 HTTPS · 2222 SFTP| app
+    app -->|389 StartTLS| dir
+  end
+  app -->|HTTP / HTTPS| internet[Internet vía NAT]
+  win[Windows · consola VirtualBox] -.->|SSH local 2223 · 2224 · 2225| lab

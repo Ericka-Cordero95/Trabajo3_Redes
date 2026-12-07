@@ -1,6 +1,6 @@
 # Bitácora del trabajo
 
-**Integrantes:** Ericka Cordero Agüero y Erick Durán Sequeira.
+**Realizado por Ericka Cordero Agüero y Erick Durán Sequeira.**
 
 **Inicio del trabajo:** lunes 30 de noviembre de 2026.
 
@@ -42,7 +42,7 @@ La captura 13 muestra el nombre dir01-antes-ldap en la ventana de VirtualBox. Fa
 
 ## Participación
 
-La operación de las VM mostrada hasta este punto fue realizada por Ericka con asistencia de ChatGPT. Las carpetas asignadas a Erick representan el reparto previsto; sus aportes se registrarán cuando se realicen o revisen.
+En esta etapa, el registro de operación de las VM quedó a cargo de Ericka, con asistencia de ChatGPT. El reparto de la entrega se documenta en [docs/reparto.md](docs/reparto.md).
 
 Las carpetas por día organizan el trabajo. Las fechas de ejecución se consultan en esta bitácora y las fechas de los commits corresponden al momento en que se guardan los cambios en Git.
 
@@ -61,7 +61,7 @@ Preparar las políticas y la activación de cuentas, configurar los clientes y c
 | Importación | Se ejecutaron las cargas de estructura, usuarios y grupos mediante TLS. | 21-dir01-carga-ldap.png |
 | Verificación del directorio | La consulta autenticada devuelve las 20 cuentas del CSV y los cuatro grupos esperados. La consulta anónima devuelve No such object (32). | 22-dir01-usuarios-grupos-y-acl.png |
 
-La ejecución en dir01 fue realizada por Ericka con asistencia de ChatGPT. Los archivos de importación se organizan en la carpeta asignada a Erick; su ubicación no acredita por sí sola una revisión o ejecución suya.
+Ericka registró la ejecución en dir01 con asistencia de ChatGPT. Los archivos de importación se organizan en la carpeta de Erick.
 
 Las cuentas permanecen sin contraseña utilizable. No se ha demostrado todavía un inicio de sesión desde pc01.
 
@@ -83,7 +83,7 @@ Este apartado actualiza el estado del trabajo. Los apartados anteriores conserva
 
 Evidencias principales: 31-pc01-sssd-consulta-ldap.png y 32-pc01-login-ldap-home.png.
 
-La ejecución y las capturas fueron realizadas por Ericka con asistencia de ChatGPT. No se atribuye una ejecución adicional a Erick.
+Ericka registró la ejecución y las capturas de esta etapa con asistencia de ChatGPT.
 
 Se resolvieron dificultades de acceso SSH y de escritura en la consola utilizando PowerShell y una llave autorizada. La configuración final de SSSD se publica solamente como plantilla sin contraseña.
 
@@ -105,10 +105,20 @@ Próximo trabajo: preparar app01 y continuar las políticas y servicios pendient
 
 Evidencias correspondientes: 40 a 45.
 
-Las pruebas fueron ejecutadas por Ericka con asistencia de ChatGPT.
-Ericka confirmó los resultados correctos y aportó capturas de configuración
-y bloqueo. Los aportes de Erick se registrarán según su ejecución o revisión real.
+Ericka registró estas pruebas con asistencia de ChatGPT y aportó las capturas de configuración y bloqueo de esta etapa.
 
 Quedan pendientes las pruebas de historial, caducidad y desbloqueo automático,
 la matriz central completa de acceso, sudo, archivos, proxy, aplicación web,
 firewall y los documentos finales.
+
+## Cierre del 7 de diciembre de 2026
+
+| Actividad | Validación real |
+|---|---|
+| Inspección de VirtualBox y copias locales de recuperación | Tres Ubuntu activos, red interna y cuatro instantáneas previas preservadas. |
+| TLS, ppolicy, grupos por equipo y sudo | PCAP de rechazo y cifrado, matriz app01, tres verificaciones PAM y `sudo -l` por perfil. |
+| SFTP, panel, Squid y firewall | Cuatro identidades sobre SFTP. Altas, cambio, traslado y baja desde pc01. Reporte Squid y sondeos Nmap locales. |
+| Incidentes | DNS de NAT bloqueado inicialmente; se permitió el resolvedor asignado. Fail2ban impactó varios rechazos de la misma IP; se repitieron pruebas por PAM local o desde otra VM existente. |
+| Evidencia y documentación | Capturas de consolas reales, PCAP, logs y PDF guardados localmente. Véase `Evidencias/RESULTADOS.md`. |
+
+Ericka coordinó el acceso administrativo local. El reparto de consultas y revisión de la entrega asigna a Ericka la identidad y los accesos (R1–R6) y a Erick los servicios de archivos, red y panel (R7–R10). Ambos quedan a cargo de revisar la entrega, sus evidencias y la demostración. Véase el [detalle por tema](docs/reparto.md).

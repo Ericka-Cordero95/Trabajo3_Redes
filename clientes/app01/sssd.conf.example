@@ -1,20 +1,23 @@
-# Plantilla publica. Completar el secreto solamente dentro de la VM.
-# Instalar como /etc/sssd/sssd.conf con propietario root:root y modo 600.
-
 [sssd]
 config_file_version = 2
 domains = cordero.arali.test
+
+[nss]
+memcache_timeout = 0
 
 [domain/cordero.arali.test]
 id_provider = ldap
 auth_provider = ldap
 chpass_provider = ldap
-access_provider = simple
-simple_allow_groups = ti, finanzas
+access_provider = ldap
+sudo_provider = ldap
 ldap_uri = ldap://dir01.cordero.arali.test
 ldap_search_base = dc=cordero,dc=arali,dc=test
 ldap_user_search_base = ou=people,dc=cordero,dc=arali,dc=test
 ldap_group_search_base = ou=groups,dc=cordero,dc=arali,dc=test
+ldap_sudo_search_base = ou=sudoers,dc=cordero,dc=arali,dc=test
+ldap_access_order = filter
+ldap_access_filter = (&(loginShell=/bin/bash))
 ldap_schema = rfc2307
 ldap_id_use_start_tls = true
 ldap_tls_reqcert = demand
@@ -23,6 +26,8 @@ ldap_default_bind_dn = cn=lector-sssd,ou=services,dc=cordero,dc=arali,dc=test
 ldap_default_authtok_type = password
 ldap_default_authtok = REEMPLAZAR_SOLO_EN_LA_VM
 cache_credentials = false
+entry_cache_timeout = 5
+ldap_sudo_smart_refresh_interval = 10
 use_fully_qualified_names = false
 fallback_homedir = /home/%u
 default_shell = /bin/bash

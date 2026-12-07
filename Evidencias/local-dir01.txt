@@ -1,0 +1,8 @@
+EQUIPO=dir01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:06:06-06:00
+lab.ti02 código 1 Password: pamtester: Authentication failure
+
+diego.araya código 0 Matching Defaults entries for diego.araya on dir01:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty
+
+User diego.araya may run the following commands on dir01:
+    (ALL : ALL) ALL

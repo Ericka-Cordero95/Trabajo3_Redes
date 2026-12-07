@@ -1,0 +1,2 @@
+EQUIPO=dir01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:21:25-06:00
+Usuario=lab.desbloq9d5d76 HTTP tras bloquear=401; HTTP tras desbloquear=302

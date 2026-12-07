@@ -1,0 +1,2 @@
+# Preserve report bytes and disable text diffs for PDF files.
+*.pdf binary

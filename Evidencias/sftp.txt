@@ -1,0 +1,5 @@
+EQUIPO=pc01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:10:04-06:00
+  SFTP lab.ventas01 ventas/finanzas/ti/publico: ('rw', 'deny', 'deny', 'rw') coincide=True
+  SFTP maria.castillo ventas/finanzas/ti/publico: ('r', 'rw', 'deny', 'rw') coincide=True
+  SFTP lab.ti01 ventas/finanzas/ti/publico: ('deny', 'deny', 'rw', 'rw') coincide=True
+  SFTP pablo.jimenez ventas/finanzas/ti/publico: ('deny', 'r', 'deny', 'deny') coincide=True

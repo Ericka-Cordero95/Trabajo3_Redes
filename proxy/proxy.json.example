@@ -1,0 +1,8 @@
+{
+  "host": "dir01.cordero.arali.test",
+  "ca_file": "/etc/ssl/certs/ca-certificates.crt",
+  "bind_dn": "cn=proxy,ou=services,dc=cordero,dc=arali,dc=test",
+  "bind_password": "REEMPLAZAR_SOLO_DENTRO_DE_APP01",
+  "people_base": "ou=people,dc=cordero,dc=arali,dc=test",
+  "default_policy": "cn=general,ou=policies,dc=cordero,dc=arali,dc=test"
+}

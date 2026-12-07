@@ -1,0 +1,105 @@
+EQUIPO=app01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:02:09-06:00
+lo               UNKNOWN        127.0.0.1/8
+enp0s3           UP             10.0.2.15/24 metric 100
+enp0s8           UP             192.168.56.20/24
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100
+192.168.50.1 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20
+Netid State  Recv-Q Send-Q    Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*
+udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*
+udp   UNCONN 0      0      10.0.2.15%enp0s3:68         0.0.0.0:*
+udp   UNCONN 0      0               0.0.0.0:34498      0.0.0.0:*
+udp   UNCONN 0      0                     *:45746            *:*
+tcp   LISTEN 0      128       192.168.56.20:2222       0.0.0.0:*
+tcp   LISTEN 0      4096            0.0.0.0:22         0.0.0.0:*
+tcp   LISTEN 0      2048          127.0.0.1:8000       0.0.0.0:*
+tcp   LISTEN 0      4096      127.0.0.53%lo:53         0.0.0.0:*
+tcp   LISTEN 0      256       192.168.56.20:3128       0.0.0.0:*
+tcp   LISTEN 0      511             0.0.0.0:80         0.0.0.0:*
+tcp   LISTEN 0      4096         127.0.0.54:53         0.0.0.0:*
+tcp   LISTEN 0      511             0.0.0.0:443        0.0.0.0:*
+tcp   LISTEN 0      4096               [::]:22            [::]:*
+enabled
+active
+active
+active
+active
+active
+# file: /srv/arali/finanzas
+# owner: root
+# group: finanzas
+# flags: -s-
+user::rwx
+user:pablo.jimenez:r-x
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:pablo.jimenez:r-x
+default:group::rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/arali/publico
+# owner: root
+# group: ti
+# flags: -st
+user::rwx
+user:pablo.jimenez:---
+group::rwx
+group:ventas:rwx
+group:finanzas:rwx
+group:ti:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:pablo.jimenez:---
+default:group::rwx
+default:group:ventas:rwx
+default:group:finanzas:rwx
+default:group:ti:rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/arali/ti
+# owner: root
+# group: ti
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:other::---
+
+# file: /srv/arali/ventas
+# owner: root
+# group: ventas
+# flags: -s-
+user::rwx
+user:maria.castillo:r-x
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:maria.castillo:r-x
+default:group::rwx
+default:mask::rwx
+default:other::---
+
+Nmap local (todos los puertos TCP de la IP interna)
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-07 14:02 CST
+Nmap scan report for 192.168.56.20
+Host is up (0.00051s latency).
+Not shown: 65530 closed tcp ports (conn-refused)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+80/tcp   open  http
+443/tcp  open  https
+2222/tcp open  EtherNetIP-1
+3128/tcp open  squid-http
+
+Nmap done: 1 IP address (1 host up) scanned in 8.25 seconds

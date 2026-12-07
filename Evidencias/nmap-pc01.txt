@@ -1,0 +1,79 @@
+EQUIPO=pc01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:02:06-06:00
+lo               UNKNOWN        127.0.0.1/8
+enp0s3           UP             10.0.2.15/24 metric 100
+enp0s8           UP             192.168.56.30/24
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100
+192.168.50.1 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.30
+Netid State  Recv-Q Send-Q    Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*
+udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*
+udp   UNCONN 0      0      10.0.2.15%enp0s3:68         0.0.0.0:*
+tcp   LISTEN 0      511             0.0.0.0:443        0.0.0.0:*
+tcp   LISTEN 0      4096         127.0.0.54:53         0.0.0.0:*
+tcp   LISTEN 0      4096          127.0.0.1:11434      0.0.0.0:*
+tcp   LISTEN 0      4096      127.0.0.53%lo:53         0.0.0.0:*
+tcp   LISTEN 0      2048          127.0.0.1:8000       0.0.0.0:*
+tcp   LISTEN 0      4096            0.0.0.0:22         0.0.0.0:*
+tcp   LISTEN 0      511             0.0.0.0:80         0.0.0.0:*
+tcp   LISTEN 0      4096               [::]:22            [::]:*
+enabled
+active
+Nmap local (todos los puertos TCP de la IP interna)
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-07 14:02 CST
+Nmap scan report for 192.168.56.30
+Host is up (0.00030s latency).
+Not shown: 65532 closed tcp ports (conn-refused)
+PORT    STATE SERVICE
+22/tcp  open  ssh
+80/tcp  open  http
+443/tcp open  https
+
+Nmap done: 1 IP address (1 host up) scanned in 6.97 seconds
+Nmap desde pc01 (solo red interna autorizada)
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-07 14:02 CST
+Nmap scan report for 192.168.56.10
+Host is up (0.0039s latency).
+
+PORT      STATE    SERVICE
+22/tcp    closed   ssh
+80/tcp    closed   http
+389/tcp   open     ldap
+443/tcp   closed   https
+636/tcp   filtered ldapssl
+2222/tcp  filtered EtherNetIP-1
+3128/tcp  filtered squid-http
+8000/tcp  filtered http-alt
+11434/tcp filtered unknown
+
+Nmap scan report for 192.168.56.20
+Host is up (0.0043s latency).
+
+PORT      STATE    SERVICE
+22/tcp    closed   ssh
+80/tcp    filtered http
+389/tcp   filtered ldap
+443/tcp   open     https
+636/tcp   filtered ldapssl
+2222/tcp  open     EtherNetIP-1
+3128/tcp  open     squid-http
+8000/tcp  filtered http-alt
+11434/tcp filtered unknown
+
+Nmap scan report for 192.168.56.30
+Host is up (0.0032s latency).
+
+PORT      STATE  SERVICE
+22/tcp    open   ssh
+80/tcp    open   http
+389/tcp   closed ldap
+443/tcp   open   https
+636/tcp   closed ldapssl
+2222/tcp  closed EtherNetIP-1
+3128/tcp  closed squid-http
+8000/tcp  closed http-alt
+11434/tcp closed unknown
+
+Nmap done: 3 IP addresses (3 hosts up) scanned in 1.33 seconds

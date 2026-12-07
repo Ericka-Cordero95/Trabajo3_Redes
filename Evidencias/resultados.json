@@ -1,0 +1,84 @@
+{
+  "1": {
+    "controles": {
+      "Sin entradas posixAccount o posixGroup": true
+    },
+    "estado": "APROBADA"
+  },
+  "10": {
+    "controles": {
+      "Archivo de usuario conservado": true,
+      "Baja por panel": true,
+      "Panel denegado": true,
+      "Proxy denegado": true,
+      "Tres accesos SSH denegados": true
+    },
+    "estado": "APROBADA"
+  },
+  "2": {
+    "controles": {
+      "Bind StartTLS válido": true,
+      "Bind simple rechazado por confidencialidad": true,
+      "Contraseña ausente en los bytes capturados sobre TLS": true,
+      "Marcador ficticio visible en PCAP sin TLS": true
+    },
+    "estado": "APROBADA"
+  },
+  "3": {
+    "controles": {
+      "Creación inicial de home": true,
+      "Login LDAP real pc01": true,
+      "No existe en /etc/passwd": true
+    },
+    "estado": "APROBADA"
+  },
+  "4": {
+    "controles": {
+      "Ventas rechazada y Finanzas admitida en app01": true
+    },
+    "estado": "APROBADA"
+  },
+  "5": {
+    "controles": {
+      "Cinco fallos y bind correcto bloqueado": true,
+      "Desbloqueo automático": true,
+      "PAM deniega en las tres VM": true,
+      "Primer cambio débil denegado; válido aceptado": true
+    },
+    "estado": "APROBADA"
+  },
+  "6": {
+    "controles": {
+      "Diego: sudo completo en dir01": true,
+      "Elena: sólo comandos enumerados en app01": true,
+      "Ventas: sudo rechazado en pc01": true
+    },
+    "estado": "APROBADA"
+  },
+  "7": {
+    "controles": {
+      "Acceso directo rechazado": true,
+      "None https://example.com": true,
+      "lab.externos01 https://example.com": true,
+      "lab.ti01 https://www.youtube.com": true,
+      "lab.ventas01 https://www.youtube.com": true
+    },
+    "estado": "APROBADA"
+  },
+  "8": {
+    "controles": {
+      "Alta realizada en el panel": true,
+      "Login central nuevo en pc01": true
+    },
+    "estado": "APROBADA"
+  },
+  "9": {
+    "controles": {
+      "Carpetas cambian de Ventas a Finanzas": true,
+      "Fuera del horario: Ventas 403, Finanzas 200 en Squid aislado": true,
+      "Login app01 cambia de denegado a permitido": true,
+      "Proxy usa grupo Finanzas tras el cambio": true
+    },
+    "estado": "APROBADA"
+  }
+}

@@ -1,7 +1,8 @@
 # Bitácora de uso de IA
 
-**Herramienta:** ChatGPT.
-**Persona que realizó las consultas registradas:** Ericka Cordero Agüero.
+**Realizado por Ericka Cordero Agüero y Erick Durán Sequeira.**
+
+**Herramientas:** ChatGPT y Codex. Ericka envió las consultas registradas de esta conversación. La columna «Revisión asignada» y el [reparto por tema](docs/reparto.md) indican el trabajo de revisión que corresponde a cada integrante.
 
 ## Uso durante la preparación
 
@@ -11,10 +12,10 @@ Las sugerencias se verificaron mediante los resultados mostrados en las terminal
 
 ## Consultas relacionadas con esta publicación
 
-| Fecha | Prompt literal | Asistencia | Verificación |
-|---|---|---|---|
-| 2 de diciembre de 2026 | si recuerdas que debo subir commits al github | Revisión de la evidencia de TLS y preparación de documentación. | La captura muestra autenticación con StartTLS correcta y rechazo sin TLS con error 13. |
-| 3 de diciembre de 2026 | no pude, no se completar eso, mejor vamos paso a paso dame todo y yo lo subo paso a paso me dices donde con bash | Instrucciones para clonar el repositorio y preparar la publicación desde Git Bash. | Las capturas muestran el remoto correcto, rama main, sin commits y carpeta Evidencias pendiente de seguimiento. |
+| Fecha | Prompt literal | Asistencia | Verificación | Revisión asignada |
+|---|---|---|---|---|
+| 2 de diciembre de 2026 | si recuerdas que debo subir commits al github | Revisión de la evidencia de TLS y preparación de documentación. | La captura muestra autenticación con StartTLS correcta y rechazo sin TLS con error 13. | Ericka: TLS y evidencia del directorio. |
+| 3 de diciembre de 2026 | no pude, no se completar eso, mejor vamos paso a paso dame todo y yo lo subo paso a paso me dices donde con bash | Instrucciones para clonar el repositorio y preparar la publicación desde Git Bash. | Las capturas muestran el remoto correcto, rama main, sin commits y carpeta Evidencias pendiente de seguimiento. | Erick: estructura del repositorio y entrega. |
 
 ## Verificaciones técnicas observadas
 
@@ -28,7 +29,7 @@ Las sugerencias se verificaron mediante los resultados mostrados en las terminal
 
 La carga de usuarios y grupos está verificada. Faltan las pruebas de inicio de sesión desde clientes, las políticas y los demás servicios. La asistencia no sustituye la revisión ni la explicación del trabajo por parte de los integrantes.
 
-Las consultas anteriores se conservan en la conversación y se incorporarán al registro completo de la entrega. No se atribuyen a Erick consultas que no se hayan registrado.
+Este apartado conserva el estado del 3 de diciembre. Las verificaciones posteriores se registran debajo y en el índice de evidencias.
 
 ## Continuación del 3 de diciembre de 2026
 
@@ -74,3 +75,14 @@ Ericka confirmó también los rechazos de contraseñas débiles.
 
 **Alcance:** se registran las pruebas realizadas; historial, caducidad,
 desbloqueo automático y requisitos restantes conservan su estado pendiente.
+
+## Continuación del 7 de diciembre de 2026
+
+| Persona que consultó y fecha | Herramienta | Requisitos | Prompt literal | Respuesta o asistencia | Verificación | Revisión asignada |
+|---|---|---|---|---|---|---|
+| Ericka Cordero, 7/12/2026 | Codex | R1–R10 | «Continuá y completá el Trabajo 3 de ISW-612 (UTN, profesor Marcos Castro): “Directorio centralizado para Aralí Logística”.» (extracto de la solicitud extensa) | Inspección, contraste con el PDF, preparación e integración de configuraciones OpenLDAP, SSSD, permisos, Squid, nftables y Flask. | SSH directo a las VM; respaldos previos; resultados cruzados con el enunciado. | Ericka: directorio, clientes y políticas. |
+| Ericka Cordero, 7/12/2026 | Codex | Evidencias y entrega | «has todo, hasta con las evidencias, las capturas de evidencias, actualiza el readme y las bitacoras» | Preparó pruebas de aceptación, capturas VirtualBox, PCAP, reporte, informe y actualización de ambas bitácoras. | Evidencias verificables enlazadas en `Evidencias/RESULTADOS.md`. | Erick: evidencias de servicios y presentación. |
+| Ericka Cordero, 7/12/2026 | Codex | R4–R10 | «sigue en lo que estaqbas, termina el trabajo» | Retomó el despliegue, corrigió errores de DNS, revisó el impacto de Fail2ban y volvió a ejecutar los controles afectados. | Logs reales, `tcpdump`, Nmap, PAM, SFTP, sudo y auditoría del panel. | Ericka: ppolicy, permisos de ingreso y sudo; Erick: SFTP, proxy, firewall y panel. |
+| Ericka Cordero, 7/12/2026 | Codex | Entrega | «que todo diga realizado por ericka y erick y reparte el reparto de las consultas, repartelas entre los dos» | Actualización de los créditos y del reparto de revisión por tema. | Créditos y reparto consistentes en informe, README y bitácoras. | Ericka y Erick: revisión final de la entrega. |
+
+Los intercambios de acceso y los secretos del laboratorio se omitieron de esta bitácora. La IA preparó código y documentación. Los resultados citados provienen de comandos ejecutados en las VM y se separan de los pasos de reproducción.

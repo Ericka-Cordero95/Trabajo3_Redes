@@ -1,0 +1,7 @@
+arali-login-pc01:*:20102:ericka.cordero,lab.evidb295a7,lab.externos01,lab.finanzas01,lab.finanzas02,lab.ti01,lab.ti02,lab.ventas01,ana.rojas,carlos.solis,diego.araya,elena.quesada,erick.duran,lab.externos02,lab.finanzas03,lab.ventas02,lab.ventas03,luis.mora,maria.castillo,pablo.jimenez,sofia.vargas
+EQUIPO=pc01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:08:44-06:00
+Match LocalAddress 192.168.56.30 LocalPort 22
+    PasswordAuthentication yes
+    KbdInteractiveAuthentication no
+    AllowGroups ericka arali-login-pc01
+Match all

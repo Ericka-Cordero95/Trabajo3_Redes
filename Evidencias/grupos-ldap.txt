@@ -1,0 +1,13 @@
+modifying entry "olcDatabase={1}mdb,cn=config"
+
+adding new entry "cn=arali-login-dir01,ou=groups,dc=cordero,dc=arali,dc=test"
+
+adding new entry "cn=arali-login-app01,ou=groups,dc=cordero,dc=arali,dc=test"
+
+adding new entry "cn=arali-login-pc01,ou=groups,dc=cordero,dc=arali,dc=test"
+
+modifying entry "cn=administradores,ou=sudoers,dc=cordero,dc=arali,dc=test"
+
+arali-login-dir01: 6 cuentas con concesión de host
+arali-login-app01: 12 cuentas con concesión de host
+arali-login-pc01: 21 cuentas con concesión de host

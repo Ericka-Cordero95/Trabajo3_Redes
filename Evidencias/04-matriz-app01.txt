@@ -1,0 +1,8 @@
+EQUIPO=dir01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:14:23-06:00
+  app01 Ventas=77, Finanzas=0
+app01.cordero.arali.test
+uid=20014(lab.finanzas01) gid=20001(finanzas) groups=20001(finanzas),20101(arali-login-app01),20102(arali-login-pc01)
+2026-12-07T14:14:30-06:00
+PRUEBA 04 APROBADA
+  OK Ventas denegada en app01
+  OK Finanzas entra a app01

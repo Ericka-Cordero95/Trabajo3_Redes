@@ -1,0 +1,44 @@
+Running timer as unit: arali-firewall-rollback.timer
+Will run service as unit: arali-firewall-rollback.service
+Reglas aplicadas temporalmente. Abrir otra conexión SSH y luego ejecutar: arali-firewall confirm
+Reglas confirmadas y persistentes.
+enabled
+table inet arali {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid drop
+		ct state established,related accept
+		iifname "enp0s3" ip saddr 10.0.2.2 tcp dport 22 accept
+		iifname "enp0s8" ip saddr 192.168.56.0/24 tcp dport { 22, 389, 636 } accept
+		iifname "enp0s3" udp sport 67 udp dport 68 accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
+		ip saddr 192.168.56.0/24 icmp type echo-request accept
+		icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } accept
+		counter packets 0 bytes 0
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state established,related accept
+		oifname "enp0s3" udp sport 68 udp dport 67 accept
+		ip daddr 10.0.2.3 udp dport 53 accept
+		ip daddr 10.0.2.3 tcp dport 53 accept
+		oifname "enp0s3" ip daddr 192.168.50.1 udp dport 53 accept
+		oifname "enp0s3" ip daddr 192.168.50.1 tcp dport 53 accept
+		oifname "enp0s3" ip6 daddr fd17:625c:f037:2::3 udp dport 53 accept
+		oifname "enp0s3" ip6 daddr fd17:625c:f037:2::3 tcp dport 53 accept
+		meta nfproto ipv4 udp dport 123 accept
+		ip daddr 192.168.56.0/24 tcp dport 22 accept
+		ip daddr 192.168.56.20 tcp dport { 443, 2222, 3128 } accept
+		meta nfproto ipv4 tcp dport { 80, 443 } accept
+		ip protocol icmp accept
+		icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } accept
+		counter packets 0 bytes 0
+	}
+}

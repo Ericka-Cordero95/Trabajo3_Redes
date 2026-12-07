@@ -1,0 +1,7 @@
+arali-login-app01:*:20101:elena.quesada,ericka.cordero,lab.evidb295a7,lab.finanzas01,lab.ti01,lab.ti02,maria.castillo,carlos.solis,diego.araya,erick.duran,lab.finanzas02,lab.finanzas03
+EQUIPO=app01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:08:45-06:00
+Match LocalAddress 192.168.56.20 LocalPort 22
+    PasswordAuthentication yes
+    KbdInteractiveAuthentication no
+    AllowGroups ericka arali-login-app01
+Match all

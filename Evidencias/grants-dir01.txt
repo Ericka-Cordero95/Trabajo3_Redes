@@ -1,0 +1,7 @@
+arali-login-dir01:*:20100:diego.araya,lab.ti01,lab.ti02,elena.quesada,erick.duran,ericka.cordero
+EQUIPO=dir01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:08:42-06:00
+Match LocalAddress 192.168.56.10 LocalPort 22
+    PasswordAuthentication yes
+    KbdInteractiveAuthentication no
+    AllowGroups ericka arali-login-dir01
+Match all

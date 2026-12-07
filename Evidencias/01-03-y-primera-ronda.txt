@@ -1,0 +1,113 @@
+EQUIPO=pc01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:00:30-06:00
+  consulta anónima StartTLS: código 32
+PRUEBA 01 APROBADA
+  OK Sin entradas posixAccount o posixGroup
+  02-bind-sin-tls.pcap: 11 paquetes; marcador en claro=True
+  02-bind-starttls.pcap: 36 paquetes; marcador en claro=False
+  bind simple código=13 seguridad TLS=0
+PRUEBA 02 APROBADA
+  OK Bind simple rechazado por confidencialidad
+  OK Marcador ficticio visible en PCAP sin TLS
+  OK Bind StartTLS válido
+  OK Contraseña ausente en los bytes capturados sobre TLS
+  salida de la sesión SSH real: pc01.cordero.arali.test
+uid=20015(lab.finanzas02) gid=20001(finanzas) groups=20001(finanzas)
+2026-12-07T14:00:36-06:00
+PRUEBA 03 APROBADA
+  OK No existe en /etc/passwd
+  OK Login LDAP real pc01
+  OK Creación inicial de home
+  lab.ventas01 app01=77 autenticación rechazada; lab.finanzas01 app01=254 Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.8.0-149-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of lun 07 dic 2026 13:47:07 CST
+
+  System load:             0.77
+  Usage of /:              59.0% of 13.67GB
+  Memory usage:            29%
+  Swap usage:              0%
+  Processes:               116
+  Users logged in:         0
+  IPv4 address for enp0s3: 10.0.2.15
+  IPv6 address for enp0s3: fd17:625c:f037:2:a00:27ff:fe8e:eca8
+
+ * Canonical Workshop gives developers fast, composable, reproducible, and
+   secure developer environments that are perfect for agentic workflows.
+
+   https://ubuntu.com/workshop
+
+El mantenimiento de seguridad expandido para Applications está desactivado
+
+Se pueden aplicar 50 actualizaciones de forma inmediata.
+4 de estas son actualizaciones de seguridad estándares.
+Para ver estas actualizaciones adicionales, ejecute: apt list --upgradable
+
+2 actualizaciones de seguridad adicionales se pueden aplicar con ESM Apps.
+Aprenda más sobre cómo activar el servicio ESM Apps at https://ubuntu.com/esm
+
+New release '26.04.1 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+*** Es necesario reiniciar el sistema ***
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+  matriz ti dir01/app01/pc01: (0, 0, 0)
+  matriz finanzas dir01/app01/pc01: (77, 0, 0)
+  matriz ventas dir01/app01/pc01: (77, 77, 0)
+  matriz externos dir01/app01/pc01: (77, 77, 0)
+PRUEBA 04 NO APROBADA
+  OK Ventas rechazada en app01
+  FALLO Finanzas admitida en app01
+  OK Matriz ti
+  OK Matriz finanzas
+  OK Matriz ventas
+  OK Matriz externos
+  bind inicial=0; cinco intentos=[49, 49, 49, 49, 49]; bind válido posterior=49; SSH [78, 77, 77]; cambio débil código=1
+PRUEBA 05 NO APROBADA
+  OK Cinco fallos tras un bind exitoso
+  FALLO Credencial correcta bloqueada en las tres VM
+  FALLO Cambio débil rechazado
+  sudo -l diego.araya@dir01 código=78
+NoValidConnectionsError
+  sudo -l elena.quesada@app01 código=78
+NoValidConnectionsError
+  sudo -l lab.ventas01@pc01 código=1
+Sorry, user lab.ventas01 may not run sudo on pc01.
+PRUEBA 06 NO APROBADA
+  FALLO diego.araya
+  FALLO elena.quesada
+  OK lab.ventas01
+  Proxy usuario=None destino=https://example.com CONNECT/HTTP=['407', '000']
+  Proxy usuario=lab.ventas01 destino=https://www.youtube.com CONNECT/HTTP=['000', '000']
+  Proxy usuario=lab.ti01 destino=https://www.youtube.com CONNECT/HTTP=['000', '000']
+  Proxy usuario=lab.externos01 destino=https://example.com CONNECT/HTTP=['000', '000']
+  curl directo IPv4/IPv6 código= 28
+PRUEBA 07 NO APROBADA
+  OK None https://example.com
+  FALLO lab.ventas01 https://www.youtube.com
+  FALLO lab.ti01 https://www.youtube.com
+  FALLO lab.externos01 https://example.com
+  OK Acceso directo rechazado
+  Panel login TI HTTP 302
+  Alta lab.evid4cb0ac: HTTP 302; listado central=False
+  Acceso al panel del alta=401; cambio inicial=None; pc01=77; autenticación rechazada
+PRUEBA 08 NO APROBADA
+  FALLO Alta realizada en el panel
+  FALLO Login central nuevo en pc01

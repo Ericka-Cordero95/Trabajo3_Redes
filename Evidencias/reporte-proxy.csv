@@ -1,0 +1,10 @@
+usuario,sitio,resultado,codigo,solicitudes,bytes
+-,example.com,DENEGADO,407,2,6938
+lab.evid0f1285,example.com,DENEGADO,407,1,3469
+lab.evid0f1285,example.com,PERMITIDO,200,2,10831
+lab.evidb295a7,example.com,DENEGADO,407,1,3469
+lab.evidb295a7,example.com,PERMITIDO,200,2,10853
+lab.externos01,example.com,DENEGADO,403,2,3690
+lab.ti01,www.youtube.com,ERROR_ORIGEN_O_RED,503,1,0
+lab.ti01,www.youtube.com,PERMITIDO,200,1,971975
+lab.ventas01,www.youtube.com,DENEGADO,403,2,3698

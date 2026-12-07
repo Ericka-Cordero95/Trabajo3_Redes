@@ -1,0 +1,5 @@
+EQUIPO=app01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:16:27-06:00
+Control horario: Squid temporal en UTC; reloj y zona del Squid de producción intactos.
+Hora observada por el proceso aislado: 2026-12-07T20:16:28+00:00
+Usuario=lab.horaf3322e destino=https://example.com, CONNECT/HTTP Ventas=403 000, Finanzas=200 200
+APROBADO: la misma cuenta obtiene 403 como Ventas y 200 como Finanzas fuera de horario.

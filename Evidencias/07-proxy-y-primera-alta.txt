@@ -1,0 +1,32 @@
+EQUIPO=pc01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:06:13-06:00
+  Proxy usuario=None destino=https://example.com CONNECT/HTTP=['407', '000']
+  Proxy usuario=lab.ventas01 destino=https://www.youtube.com CONNECT/HTTP=['403', '000']
+  Proxy usuario=lab.ti01 destino=https://www.youtube.com CONNECT/HTTP=['200', '200']
+  Proxy usuario=lab.externos01 destino=https://example.com CONNECT/HTTP=['403', '000']
+  curl directo IPv4/IPv6 código= 7
+PRUEBA 07 APROBADA
+  OK None https://example.com
+  OK lab.ventas01 https://www.youtube.com
+  OK lab.ti01 https://www.youtube.com
+  OK lab.externos01 https://example.com
+  OK Acceso directo rechazado
+  Panel login TI HTTP 302
+  Alta lab.evidb295a7: HTTP 302; listado central=True
+  Acceso al panel del alta=302; cambio inicial=400; pc01=0; pc01.cordero.arali.test
+uid=20021(lab.evidb295a7) gid=20000(ventas) groups=20000(ventas)
+2026-12-07T14:06:23-06:00
+PRUEBA 08 APROBADA
+  OK Alta realizada en el panel
+  OK Login central nuevo en pc01
+  Grupo actualizado HTTP=302; carpeta ventas/finanzas ('rw', 'deny') -> ('deny', 'rw'); SSH 78->78; navegación CONNECT/HTTP ['200', '200']->['200', '200']
+PRUEBA 09 NO APROBADA
+  OK Carpetas cambian de Ventas a Finanzas
+  FALLO Login app01 cambia de denegado a permitido
+  OK Proxy usa grupo Finanzas tras el cambio
+  Baja HTTP=302; SSH=[77, 78, 77]; panel=401; proxy=['407', '000']; archivo=True
+PRUEBA 10 NO APROBADA
+  OK Baja por panel
+  FALLO Tres accesos SSH denegados
+  OK Panel denegado
+  OK Proxy denegado
+  OK Archivo de usuario conservado

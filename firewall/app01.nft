@@ -1,0 +1,36 @@
+# R9 app01. SSH interactivo 22; SFTP separado 2222; panel 443; proxy TLS 3128.
+table inet arali {
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iifname "lo" accept
+        ct state invalid drop
+        ct state established,related accept
+        iifname "enp0s3" ip saddr 10.0.2.2 tcp dport 22 accept
+        iifname "enp0s8" ip saddr 192.168.56.0/24 tcp dport { 22, 443, 2222, 3128 } accept
+        iifname "enp0s3" udp sport 67 udp dport 68 accept
+        ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
+        ip saddr 192.168.56.0/24 icmp type echo-request accept
+        icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } accept
+        counter
+    }
+    chain forward { type filter hook forward priority 0; policy drop; }
+    chain output {
+        type filter hook output priority 0; policy drop;
+        oifname "lo" accept
+        ct state established,related accept
+        oifname "enp0s3" udp sport 68 udp dport 67 accept
+        ip daddr 10.0.2.3 udp dport 53 accept
+        ip daddr 10.0.2.3 tcp dport 53 accept
+        oifname "enp0s3" ip daddr 192.168.50.1 udp dport 53 accept
+        oifname "enp0s3" ip daddr 192.168.50.1 tcp dport 53 accept
+        oifname "enp0s3" ip6 daddr fd17:625c:f037:2::3 udp dport 53 accept
+        oifname "enp0s3" ip6 daddr fd17:625c:f037:2::3 tcp dport 53 accept
+        meta nfproto ipv4 udp dport 123 accept
+        ip daddr 192.168.56.0/24 tcp dport 22 accept
+        ip daddr 192.168.56.10 tcp dport { 389, 636 } accept
+        meta nfproto ipv4 tcp dport { 80, 443 } accept
+        ip protocol icmp accept
+        icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } accept
+        counter
+    }
+}

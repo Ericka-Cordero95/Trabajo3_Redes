@@ -1,0 +1,14 @@
+[Unit]
+Description=Firewall del laboratorio Arali (tabla inet arali)
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/arali-firewall boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2 @@
+EQUIPO=dir01.cordero.arali.test USUARIO=root FECHA=2026-12-07T14:17:51-06:00
+Bind correcto después de más de 900 s sin desbloqueo manual: código=0. dn:uid=lab.ti02,ou=people,dc=cordero,dc=arali,dc=test
